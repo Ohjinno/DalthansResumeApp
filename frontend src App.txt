@@ -1,0 +1,27 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import WelcomeScreen from './screens/WelcomeScreen';
+import QuestionnaireScreen from './screens/QuestionnaireScreen';
+import PreviewScreen from './screens/PreviewScreen';
+import ExportScreen from './screens/ExportScreen';
+import { ThemeProvider } from './styles/theme';
+
+const Stack = createNativeStackNavigator();
+
+const App = () => {
+  return (
+    <ThemeProvider>
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName="Welcome">
+          <Stack.Screen name="Welcome" component={WelcomeScreen} />
+          <Stack.Screen name="Questionnaire" component={QuestionnaireScreen} />
+          <Stack.Screen name="Preview" component={PreviewScreen} />
+          <Stack.Screen name="Export" component={ExportScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </ThemeProvider>
+  );
+};
+
+export default App;

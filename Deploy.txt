@@ -1,0 +1,17 @@
+
+#### `docs/USER_GUIDE.md`
+```markdown
+# User Guide for ResumeMakerApp
+
+1. **Start a Resume**:
+   - Open the app and tap "Start New Resume" on the Welcome Screen.
+2. **Complete Questionnaire**:
+   - Fill out sections (Personal Info, Education, etc.) using the form fields.
+   - Use "Next" and "Previous" to navigate.
+   - Save drafts at any time.
+3. **Preview Resume**:
+   - Select a template (Professional, Modern, Creative).
+   - Edit any section if needed.
+4. **Export Resume**:
+   - Choose PDF or JPEG format.
+   - Download or share the file.

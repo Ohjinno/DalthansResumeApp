@@ -1,0 +1,6 @@
+# Setup Guide for ResumeMakerApp
+
+1. **Clone the Repository**:
+   ```bash
+   git clone <repository_url>
+   cd ResumeMakerApp

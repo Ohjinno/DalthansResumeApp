@@ -1,0 +1,44 @@
+const express = require('express');
+const jwt = require('jsonwebtoken');
+const Resume = require('../models/Resume');
+const logger = require('../utils/logger');
+const router = express.Router();
+
+const authenticate = (req, res, next) => {
+  const token = req.header('Authorization')?.replace('Bearer ', '');
+  if (!token) return res.status(401).json({ message: 'No token provided' });
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.userId = decoded.userId;
+    next();
+  } catch (err) {
+    logger.error('JWT verification error:', err);
+    res.status(401).json({ message: 'Invalid token' });
+  }
+};
+
+router.post('/', authenticate, async (req, res) => {
+  try {
+    const { title, data, template } = req.body;
+    const resume = new Resume({ userId: req.userId, title, data, template });
+    await resume.save();
+    logger.info(`Resume created for user ${req.userId}`);
+    res.status(201).json({ resumeId: resume._id, message: 'Resume saved successfully' });
+  } catch (err) {
+    logger.error('Resume creation error:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+router.get('/:resumeId', authenticate, async (req, res) => {
+  try {
+    const resume = await Resume.findOne({ _id: req.params.resumeId, userId: req.userId });
+    if (!resume) return res.status(404).json({ message: 'Resume not found' });
+    res.status(200).json(resume);
+  } catch (err) {
+    logger.error('Resume retrieval error:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+module.exports = router;

@@ -1,0 +1,41 @@
+ResumeMakerApp/
+├── frontend/
+│   ├── src/
+│   │   ├── screens/
+│   │   │   ├── WelcomeScreen.js
+│   │   │   ├── QuestionnaireScreen.js
+│   │   │   ├── PreviewScreen.js
+│   │   │   └── ExportScreen.js
+│   │   ├── components/
+│   │   │   ├── ProgressBar.js
+│   │   │   └── TemplateSelector.js
+│   │   ├── styles/
+│   │   │   └── theme.js
+│   │   ├── utils/
+│   │   │   ├── pdfExport.js
+│   │   │   └── jpegExport.js
+│   │   └── App.js
+│   ├── package.json
+│   └── README.md
+├── backend/
+│   ├── routes/
+│   │   ├── users.js
+│   │   └── resumes.js
+│   ├── models/
+│   │   ├── User.js
+│   │   └── Resume.js
+│   ├── utils/
+│   │   └── logger.js
+│   ├── logs/
+│   │   ├── error.log
+│   │   └── combined.log
+│   ├── server.js
+│   ├── package.json
+│   └── README.md
+├── docs/
+│   ├── README.md
+│   ├── API_DOCUMENTATION.md
+│   ├── SETUP_GUIDE.md
+│   └── USER_GUIDE.md
+└── deployment_scripts/
+    └── deploy.sh

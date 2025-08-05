@@ -1,0 +1,21 @@
+import { Alert } from 'react-native';
+import RNPDF from 'react-native-pdf-lib';
+import { generateResumeContent } from './resumeTemplate';
+
+const exportToPDF = async (resumeData, template) => {
+  try {
+    const content = generateResumeContent(resumeData, template);
+    const pdf = await RNPDF.create({
+      content,
+      format: 'A4',
+      path: 'resume.pdf',
+    });
+    Alert.alert('Success', 'PDF saved to resume.pdf');
+    return pdf.path;
+  } catch (error) {
+    console.error('PDF Export Error:', error);
+    Alert.alert('Error', 'Failed to export PDF');
+  }
+};
+
+export default exportToPDF;

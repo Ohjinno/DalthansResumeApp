@@ -1,0 +1,53 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, Button, ScrollView } from 'react-native';
+import ProgressBar from '../components/ProgressBar';
+import { useTheme } from '../styles/theme';
+
+const sections = [
+  { id: 'personalInfo', title: 'Personal Information', fields: ['Full Name', 'Email', 'Phone'] },
+  { id: 'education', title: 'Education', fields: ['Degree', 'Institution', 'Year'] },
+  { id: 'workExperience', title: 'Work Experience', fields: ['Job Title', 'Company', 'Dates'] },
+];
+
+const QuestionnaireScreen = ({ navigation }) => {
+  const { styles } = useTheme();
+  const [currentSection, setCurrentSection] = useState(0);
+  const [formData, setFormData] = useState({});
+
+  const handleInputChange = (field, value) => {
+    setFormData({ ...formData, [field]: value });
+  };
+
+  const handleNext = () => {
+    if (currentSection < sections.length - 1) {
+      setCurrentSection(currentSection + 1);
+    } else {
+      navigation.navigate('Preview', { resumeData: formData });
+    }
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      <ProgressBar progress={(currentSection + 1) / sections.length} />
+      <Text style={styles.heading}>{sections[currentSection].title}</Text>
+      {sections[currentSection].fields.map((field) => (
+        <View key={field} style={styles.inputContainer}>
+          <Text style={styles.label}>{field}</Text>
+          <TextInput
+            style={styles.input}
+            onChangeText={(value) => handleInputChange(field, value)}
+            placeholder={`Enter ${field}`}
+          />
+        </View>
+      ))}
+      <View style={styles.buttonContainer}>
+        {currentSection > 0 && (
+          <Button title="Previous" onPress={() => setCurrentSection(currentSection - 1)} />
+        )}
+        <Button title={currentSection === sections.length - 1 ? 'Preview' : 'Next'} onPress={handleNext} />
+      </View>
+    </ScrollView>
+  );
+};
+
+export default QuestionnaireScreen;

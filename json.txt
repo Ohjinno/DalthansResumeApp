@@ -1,0 +1,381 @@
+{
+  "project": {
+    "name": "ResumeMakerApp",
+    "description": "A user-friendly mobile app for creating professional resumes via an intuitive questionnaire, with export options to PDF or JPEG, fully stacked with separate front-end and back-end source code, ready to deploy.",
+    "type": "mobile_application",
+    "platforms": ["iOS", "Android"],
+    "deployment": "ready_to_deploy",
+    "source_code_separation": {
+      "front_end": "integrated_with_app",
+      "back_end": "separate_for_debugging"
+    }
+  },
+  "front_end": {
+    "framework": "React Native",
+    "language": "JavaScript",
+    "features": {
+      "user_interface": {
+        "design": "clean_intuitive",
+        "components": [
+          {
+            "name": "WelcomeScreen",
+            "description": "Initial screen with options to start a new resume or load a saved one",
+            "elements": ["app_logo", "start_button", "load_resume_button", "login_option"]
+          },
+          {
+            "name": "QuestionnaireScreen",
+            "description": "Step-by-step questionnaire to collect resume data",
+            "elements": [
+              "progress_bar",
+              "question_fields",
+              "next_previous_buttons",
+              "save_draft_button"
+            ],
+            "questionnaire_sections": [
+              {
+                "section": "PersonalInfo",
+                "fields": ["full_name", "email", "phone", "address", "linkedin_url"]
+              },
+              {
+                "section": "Education",
+                "fields": ["degree", "institution", "year", "gpa_optional"],
+                "repeatable": true
+              },
+              {
+                "section": "WorkExperience",
+                "fields": [
+                  "job_title",
+                  "company",
+                  "start_date",
+                  "end_date",
+                  "responsibilities"
+                ],
+                "repeatable": true
+              },
+              {
+                "section": "Skills",
+                "fields": ["skill_name", "proficiency_level"],
+                "repeatable": true
+              },
+              {
+                "section": "Projects",
+                "fields": ["project_name", "description", "technologies_used"],
+                "repeatable": true
+              }
+            ]
+          },
+          {
+            "name": "PreviewScreen",
+            "description": "Preview of the generated resume with template selection",
+            "elements": [
+              "resume_preview",
+              "template_selector",
+              "edit_button",
+              "export_button"
+            ]
+          },
+          {
+            "name": "ExportScreen",
+            "description": "Screen to export resume as PDF or JPEG",
+            "elements": ["format_selector", "download_button", "share_button"]
+          }
+        ],
+        "responsiveness": "adaptive_to_all_screen_sizes",
+        "accessibility": "WCAG_2.1_compliant"
+      },
+      "navigation": {
+        "type": "linear_flow_with_back_option",
+        "flow": [
+          "WelcomeScreen",
+          "QuestionnaireScreen",
+          "PreviewScreen",
+          "ExportScreen"
+        ]
+      },
+      "offline_support": {
+        "enabled": true,
+        "features": ["draft_saving", "offline_questionnaire_completion"]
+      },
+      "push_notifications": {
+        "enabled": true,
+        "triggers": ["resume_draft_reminder", "export_success"]
+      },
+      "resume_templates": [
+        {
+          "name": "Professional",
+          "description": "Formal layout for corporate jobs",
+          "font": "Times New Roman",
+          "color_scheme": "monochrome"
+        },
+        {
+          "name": "Modern",
+          "description": "Sleek design for tech and creative roles",
+          "font": "Helvetica",
+          "color_scheme": "blue_accents"
+        },
+        {
+          "name": "Creative",
+          "description": "Bold design for artistic fields",
+          "font": "Arial",
+          "color_scheme": "vibrant"
+        }
+      ],
+      "export_options": {
+        "formats": ["PDF", "JPEG"],
+        "libraries": {
+          "PDF": "react-native-pdf",
+          "JPEG": "react-native-view-shot"
+        }
+      }
+    },
+    "styling": {
+      "theme": "light_mode_only",
+      "color_scheme": {
+        "primary": "#1E88E5",
+        "secondary": "#4FC3F7",
+        "background": "#FFFFFF",
+        "text": "#212121"
+      },
+      "typography": {
+        "font_family": "Roboto",
+        "font_sizes": {
+          "heading": "22px",
+          "body": "16px",
+          "caption": "12px"
+        }
+      }
+    }
+  },
+  "back_end": {
+    "framework": "Node.js",
+    "language": "JavaScript",
+    "server": {
+      "type": "REST_API",
+      "framework": "Express.js",
+      "database": {
+        "type": "MongoDB",
+        "schema": [
+          {
+            "collection": "Users",
+            "fields": {
+              "userId": "string",
+              "email": "string",
+              "password": "hashed_string",
+              "createdAt": "timestamp"
+            }
+          },
+          {
+            "collection": "Resumes",
+            "fields": {
+              "resumeId": "string",
+              "userId": "string",
+              "title": "string",
+              "data": {
+                "personalInfo": "object",
+                "education": "array",
+                "workExperience": "array",
+                "skills": "array",
+                "projects": "array"
+              },
+              "template": "string",
+              "createdAt": "timestamp",
+              "updatedAt": "timestamp"
+            }
+          }
+        ]
+      }
+    },
+    "endpoints": [
+      {
+        "path": "/api/users/register",
+        "method": "POST",
+        "description": "Register a new user",
+        "parameters": ["email", "password"],
+        "response": {
+          "status": "201",
+          "body": {
+            "userId": "string",
+            "message": "User registered successfully"
+          }
+        }
+      },
+      {
+        "path": "/api/users/login",
+        "method": "POST",
+        "description": "Authenticate user and return JWT token",
+        "parameters": ["email", "password"],
+        "response": {
+          "status": "200",
+          "body": {
+            "token": "jwt_string",
+            "userId": "string"
+          }
+        }
+      },
+      {
+        "path": "/api/resumes",
+        "method": "POST",
+        "description": "Save a new resume draft",
+        "parameters": ["userId", "title", "data", "template"],
+        "response": {
+          "status": "201",
+          "body": {
+            "resumeId": "string",
+            "message": "Resume saved successfully"
+          }
+        }
+      },
+      {
+        "path": "/api/resumes/:resumeId",
+        "method": "GET",
+        "description": "Retrieve a specific resume",
+        "parameters": ["resumeId"],
+        "response": {
+          "status": "200",
+          "body": {
+            "resumeId": "string",
+            "title": "string",
+            "data": "object",
+            "template": "string"
+          }
+        }
+      },
+      {
+        "path": "/api/resumes/:resumeId",
+        "method": "PUT",
+        "description": "Update an existing resume",
+        "parameters": ["resumeId", "title", "data", "template"],
+        "response": {
+          "status": "200",
+          "body": {
+            "message": "Resume updated successfully"
+          }
+        }
+      },
+      {
+        "path": "/api/resumes/:resumeId/export",
+        "method": "GET",
+        "description": "Generate export URL for resume in specified format",
+        "parameters": ["resumeId", "format"],
+        "response": {
+          "status": "200",
+          "body": {
+            "downloadUrl": "string"
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "method": "JWT",
+      "token_expiry": "24h"
+    },
+    "debugging": {
+      "source_code_separation": true,
+      "tools": [
+        {
+          "name": "logging",
+          "library": "winston",
+          "log_levels": ["error", "warn", "info", "debug"]
+        },
+        {
+          "name": "debugging_endpoint",
+          "path": "/api/debug",
+          "description": "Endpoint to retrieve server logs for debugging",
+          "access": "admin_only"
+        }
+      ]
+    },
+    "deployment": {
+      "platform": "Heroku",
+      "environment_variables": {
+        "NODE_ENV": "production",
+        "MONGO_URI": "mongodb_connection_string",
+        "JWT_SECRET": "secret_key"
+      }
+    }
+  },
+  "additional_requirements": {
+    "version_control": {
+      "tool": "Git",
+      "repository_structure": {
+        "front_end": "/frontend",
+        "back_end": "/backend",
+        "docs": "/docs"
+      }
+    },
+    "testing": {
+      "front_end": {
+        "framework": "Jest",
+        "coverage": "80%"
+      },
+      "back_end": {
+        "framework": "Mocha",
+        "coverage": "80%"
+      }
+    },
+    "documentation": {
+      "format": "Markdown",
+      "files": [
+        "README.md",
+        "API_DOCUMENTATION.md",
+        "SETUP_GUIDE.md",
+        "USER_GUIDE.md"
+      ]
+    },
+    "performance": {
+      "load_time": "under_2_seconds",
+      "api_response_time": "under_500ms"
+    },
+    "security": {
+      "data_encryption": "AES-256",
+      "https": true,
+      "cors": "configured_for_specific_origins"
+    }
+  },
+  "deliverables": {
+    "source_code": {
+      "front_end": {
+        "path": "/frontend",
+        "files": [
+          "src/App.js",
+          "src/screens/",
+          "src/components/",
+          "src/styles/",
+          "src/utils/pdfExport.js",
+          "src/utils/jpegExport.js"
+        ],
+        "build_script": "npm run build"
+      },
+      "back_end": {
+        "path": "/backend",
+        "files": [
+          "server.js",
+          "routes/",
+          "models/",
+          "utils/export.js",
+          "logs/"
+        ],
+        "build_script": "npm start",
+        "debugging": "separate_folder_with_logs"
+      }
+    },
+    "deployment_package": {
+      "format": "zip",
+      "contents": ["frontend_build", "backend_source", "deployment_scripts"]
+    },
+    "installation_instructions": {
+      "file": "SETUP_GUIDE.md",
+      "steps": [
+        "Clone repository",
+        "Install dependencies (npm install)",
+        "Configure environment variables",
+        "Run build scripts",
+        "Deploy to platform"
+      ]
+    },
+    "user_guide": {
+      "file": "USER_GUIDE.md",
+      "content": "Instructions for using the resume maker, including questionnaire navigation, template selection, and export options"
+    }
+  }
+}
